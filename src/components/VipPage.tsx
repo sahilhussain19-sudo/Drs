@@ -197,22 +197,23 @@ export const VipPage: React.FC<VipPageProps> = ({ onOpenColorGame, onOpenWallet 
   return (
     <div className="bg-[#101018] px-3.5 pt-3 pb-6 space-y-4">
       {/* 1. TOP EMERALD VIP STATUS CARD + HANGING SILVER "1" MEDAL */}
-      <section className="rounded-2xl bg-[linear-gradient(135deg,#1d4a3e_0%,#16352e_48%,#0f1d20_100%)] border border-white/[0.08] border-t-white/20 px-4 py-4 relative overflow-visible shadow-[0_12px_30px_rgba(0,0,0,0.5)]">
-        {/* Right-side emerald glow behind medal */}
-        <div className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_84%_45%,rgba(30,115,62,0.58),transparent_56%)]" />
+      <section className="rounded-2xl bg-[linear-gradient(155deg,#215b48_0%,#173c33_46%,#0e1f21_100%)] border border-emerald-400/20 border-t-[#22c55e]/60 px-4 pt-6 pb-7 min-h-[168px] flex flex-col justify-between relative overflow-visible shadow-[0_-12px_28px_-4px_rgba(34,197,94,0.34),0_-2px_12px_rgba(26,217,106,0.22),0_14px_32px_rgba(0,0,0,0.52)]">
+        {/* Top-edge green inner wash & right-side emerald glow behind medal */}
+        <div className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(ellipse_at_50%_0%,rgba(34,197,94,0.32),transparent_62%)]" />
+        <div className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_84%_48%,rgba(26,160,78,0.52),transparent_56%)]" />
 
         {/* Exact 3D Silver "1" VIP Medal hanging from top edge */}
         <img
           src="/assets/drem/vip/medal_1.png"
           alt="VIP 1 Silver Medal"
           draggable={false}
-          className="pointer-events-none absolute -top-1.5 right-3.5 w-[92px] h-auto select-none drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)] z-20"
+          className="pointer-events-none absolute -top-2 right-3.5 w-[104px] h-auto select-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.55)] z-20"
         />
 
-        <div className="relative z-10 pr-24 space-y-3">
+        <div className="relative z-10 pr-24 flex flex-col justify-between flex-1 gap-5">
           {/* Username + Locked Pill */}
           <div className="flex items-center gap-2.5">
-            <span className="text-[19px] font-bold tracking-tight text-white leading-none">
+            <span className="text-[20px] font-bold tracking-tight text-white leading-none">
               User7...
             </span>
             <span className="px-2.5 py-1 rounded-md bg-[#2a4a41]/90 text-[#9dbab0] text-[11px] font-semibold leading-none border border-white/10">
@@ -221,20 +222,20 @@ export const VipPage: React.FC<VipPageProps> = ({ onOpenColorGame, onOpenWallet 
           </div>
 
           {/* 0% > + Green-Capped Progress Bar */}
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <button
               onClick={() => setShowTierModal(true)}
-              className="flex items-center gap-0.5 text-[15px] font-bold text-white font-mono tabular-nums leading-none group"
+              className="flex items-center gap-0.5 text-[16px] font-bold text-white font-mono tabular-nums leading-none group"
             >
               <span>0%</span>
               <ChevronRight className="w-4 h-4 text-[#7c9b92] group-hover:text-white transition-colors" />
             </button>
 
-            <div className="h-[7px] w-full rounded-full bg-[#0d221d]/90 border border-white/[0.05] overflow-hidden relative">
-              <div className="h-full w-3 rounded-full bg-gradient-to-r from-[#22c55e] to-[#1ad96a] shadow-[0_0_8px_rgba(26,217,106,0.8)]" />
+            <div className="h-[8px] w-full rounded-full bg-[#0b1f1a]/90 border border-white/[0.06] overflow-hidden relative">
+              <div className="h-full w-3.5 rounded-full bg-gradient-to-r from-[#22c55e] to-[#1ad96a] shadow-[0_0_10px_rgba(26,217,106,0.85)]" />
             </div>
 
-            <p className="text-[12px] text-[#9eb7af] leading-tight">
+            <p className="text-[12.5px] text-[#9eb7af] leading-tight">
               Bet <span className="text-[#22c55e] font-bold font-mono">₹1000</span> more to reach VIP1
             </p>
           </div>

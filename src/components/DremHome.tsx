@@ -14,6 +14,8 @@ import {
 import { UserBet } from '../types/game';
 import { FantasyPage } from './FantasyPage';
 import { VipPage } from './VipPage';
+import { EarnPage, EarnMainTab } from './EarnPage';
+import { DremBottomNav } from './DremBottomNav';
 import {
   TopbarBell3D,
   TopbarMascot3D,
@@ -22,16 +24,29 @@ import {
   CategoryCasino3D,
   CategoryGames3D,
   CategorySports3D,
-  NavVipDiamond3D,
-  NavEarnRupee3D,
-  NavRaceTrophy3D,
-  NavPromosGift3D,
 } from './Silver3DIcons';
 
 interface DremHomeProps {
   userBalance: number;
   currentRoundBets: UserBet[];
+  initialSubView?: 'VIP' | 'EARN' | null;
   onOpenColorGame: () => void;
+  onOpenAviator: () => void;
+  onOpenChickenRoad: () => void;
+  onOpenChickenRoad2?: () => void;
+  onOpenKeno?: () => void;
+  onOpenSpaceDice?: () => void;
+  onOpenWheel?: () => void;
+  onOpenLudo?: () => void;
+  onOpenDragonTiger?: () => void;
+  onOpenAndarBahar?: () => void;
+  onOpenTeenPatti?: () => void;
+  onOpenSevenUp?: () => void;
+  onOpenMines?: () => void;
+  onOpenJhandi?: () => void;
+  onOpenPlinko?: () => void;
+  onOpenCricket?: () => void;
+  onOpenHierarchy?: () => void;
   onOpenWallet: () => void;
   onOpenAdmin: () => void;
   onOpenJiliApi: () => void;
@@ -138,51 +153,73 @@ const LIVE_WINS_MARQUEE: LiveWinItem[] = [
   },
 ];
 
-const INITIAL_ORIGINALS = [
-  { id: 'mines', title: 'MINES', img: '/assets/drem/orig_mines.png', playing: 816 },
+const INITIAL_ORIGINALS: Array<{
+  id: string;
+  title: string;
+  img?: string;
+  playing: number;
+  isWingoCard?: boolean;
+  isKenoCard?: boolean;
+  isSpaceDiceCard?: boolean;
+}> = [
+  { id: 'wingo', title: 'WIN GO 30s', playing: 1420, isWingoCard: true },
   { id: 'chicken', title: 'CHICKEN', img: '/assets/drem/orig_chicken.png', playing: 516 },
   { id: 'aviator', title: 'AVIATOR', img: '/assets/drem/orig_aviator.png', playing: 630 },
-  { id: 'dice', title: 'DICE', img: '/assets/drem/orig_dice.png', playing: 435 },
-  { id: 'limbo', title: 'LIMBO', img: '/assets/drem/orig_limbo.png', playing: 370 },
+  { id: 'keno', title: 'NEON KENO', playing: 748, isKenoCard: true },
+  { id: 'spacedice', title: 'SPACE DICE', playing: 892, isSpaceDiceCard: true },
   { id: 'wheel', title: 'WHEEL', img: '/assets/drem/orig_wheel.png', playing: 403 },
 ];
 
 const EXTRA_ORIGINALS = [
   {
-    id: 'color',
-    title: 'WIN GO 30s',
-    subtitle: 'Jili Color Live',
-    playing: 942,
-    gradient: 'from-[#1ad16b] via-[#0ea854] to-[#066d37]',
+    id: 'mines',
+    title: 'MINES',
+    subtitle: '5×5 Grid',
+    playing: 816,
+    img: '/assets/drem/orig_mines.png',
+    gradient: 'from-[#0ea5e9] via-[#0284c7] to-[#0c4a6e]',
   },
   {
     id: 'plinko',
     title: 'PLINKO',
-    subtitle: 'Originals',
+    subtitle: 'Fast Drop · 10×',
     playing: 418,
     gradient: 'from-[#f43f5e] via-[#db2777] to-[#881337]',
   },
   {
-    id: 'keno',
-    title: 'KENO',
-    subtitle: 'Originals',
-    playing: 274,
-    gradient: 'from-[#8b5cf6] via-[#7c3aed] to-[#4c1d95]',
+    id: 'teenpatti',
+    title: 'TEEN PATTI',
+    subtitle: '3-Card · 5×',
+    playing: 1290,
+    gradient: 'from-[#6d28d9] via-[#4c1d95] to-[#1e1b4b]',
   },
 ];
 
-const INITIAL_HOT_PICKS = [
+const INITIAL_HOT_PICKS: Array<{
+  id: string;
+  title: string;
+  img?: string;
+  playing: number;
+  isAndarBaharCard?: boolean;
+  isTeenPattiCard?: boolean;
+}> = [
   { id: 'hot_aviator', title: 'AVIATOR', img: '/assets/drem/hot_aviator.png', playing: 1920 },
-  { id: 'hot_garuda', title: 'FORTUNE GARUDA 1000', img: '/assets/drem/hot_garuda.png', playing: 2152 },
+  { id: 'hot_dragon', title: 'DRAGON TIGER', img: '/assets/drem/live_dragon.png', playing: 2152 },
   { id: 'hot_chicken2', title: 'CHICKEN ROAD2', img: '/assets/drem/hot_chicken2.png', playing: 1120 },
   { id: 'hot_ludo', title: 'LUDO', img: '/assets/drem/hot_ludo.png', playing: 3240 },
-  { id: 'hot_fortunegems', title: 'FORTUNE GEMS 500', img: '/assets/drem/hot_fortunegems.png', playing: 733 },
+  { id: 'hot_andarbahar', title: 'ANDAR BAHAR', playing: 1680, isAndarBaharCard: true },
   { id: 'hot_7up7down', title: '7UP 7DOWN', img: '/assets/drem/hot_7up7down.png', playing: 916 },
 ];
 
-const EXTRA_HOT_PICKS = [
+const EXTRA_HOT_PICKS: Array<{
+  id: string;
+  title: string;
+  img?: string;
+  playing: number;
+  isTeenPattiCard?: boolean;
+}> = [
+  { id: 'hot_teenpatti', title: 'TEEN PATTI', playing: 1840, isTeenPattiCard: true },
   { id: 'hot_mines', title: 'MINES PRO', img: '/assets/drem/orig_mines.png', playing: 1410 },
-  { id: 'hot_dragon', title: 'DRAGON TIGER', img: '/assets/drem/live_dragon.png', playing: 1840 },
   { id: 'hot_jhandi', title: 'JHANDI MUNDA', img: '/assets/drem/live_jhandi.png', playing: 965 },
 ];
 
@@ -664,7 +701,15 @@ const LivePlayingCount: React.FC<{ base: number; seed: number }> = React.memo(({
 const OriginalsSection: React.FC<{
   sectionRef: React.RefObject<HTMLElement | null>;
   onOpenColorGame: () => void;
-}> = React.memo(({ sectionRef, onOpenColorGame }) => {
+  onOpenAviator: () => void;
+  onOpenChickenRoad: () => void;
+  onOpenKeno?: () => void;
+  onOpenSpaceDice?: () => void;
+  onOpenWheel?: () => void;
+  onOpenMines?: () => void;
+  onOpenPlinko?: () => void;
+  onOpenTeenPatti?: () => void;
+}> = React.memo(({ sectionRef, onOpenColorGame, onOpenAviator, onOpenChickenRoad, onOpenKeno, onOpenSpaceDice, onOpenWheel, onOpenMines, onOpenPlinko, onOpenTeenPatti }) => {
   const [expandOriginals, setExpandOriginals] = useState(false);
 
   return (
@@ -679,17 +724,138 @@ const OriginalsSection: React.FC<{
         {INITIAL_ORIGINALS.map((game, idx) => (
           <div
             key={game.id}
-            onClick={onOpenColorGame}
+            onClick={
+              game.id === 'aviator'
+                ? onOpenAviator
+                : game.id === 'chicken'
+                  ? onOpenChickenRoad
+                  : game.id === 'keno'
+                    ? (onOpenKeno || onOpenColorGame)
+                    : game.id === 'spacedice'
+                      ? (onOpenSpaceDice || onOpenColorGame)
+                      : game.id === 'wheel'
+                        ? (onOpenWheel || onOpenColorGame)
+                        : onOpenColorGame
+            }
             className="cursor-pointer active:scale-95 transition-transform space-y-1.5"
           >
-            <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
-              <img
-                src={game.img}
-                alt={game.title}
-                decoding="async"
-                className="w-full h-auto block object-cover"
-              />
-            </div>
+            {game.isWingoCard ? (
+              <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-emerald-300/35 shadow-lg bg-gradient-to-b from-[#1ad16b] via-[#0ea854] to-[#065d30] p-2.5 flex flex-col justify-between items-center text-center relative">
+                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/45 text-[9px] font-black text-emerald-300 border border-emerald-400/35 tracking-wider">
+                  LIVE
+                </span>
+                <div className="flex-1 flex items-center justify-center w-full pt-2">
+                  <div className="relative flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-emerald-400 border-2 border-white/85 shadow-lg -mr-2 flex items-center justify-center font-black text-xs text-emerald-950">
+                      5
+                    </div>
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-purple-600 border-2 border-white shadow-xl z-10 flex items-center justify-center font-black text-sm text-white">
+                      0
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-rose-500 border-2 border-white/85 shadow-lg -ml-2 flex items-center justify-center font-black text-xs text-white">
+                      8
+                    </div>
+                  </div>
+                </div>
+                <div className="w-full pb-1">
+                  <span className="block text-[15px] font-black tracking-tight text-white drop-shadow leading-none">
+                    WIN GO
+                  </span>
+                  <span className="block text-[10px] font-bold text-emerald-100/95 mt-1">
+                    Color 30s Live
+                  </span>
+                </div>
+              </div>
+            ) : game.isKenoCard ? (
+              <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-cyan-300/40 shadow-lg bg-gradient-to-b from-[#0d2233] via-[#0a1826] to-[#060d15] p-2.5 flex flex-col justify-between items-center text-center relative">
+                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-cyan-300 border border-cyan-400/45 tracking-wider">
+                  LIVE
+                </span>
+                {/* Decorative miniature brass glow bars */}
+                <span className="absolute left-1.5 top-8 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-amber-300/80 via-yellow-500/60 to-amber-800/80" />
+                <span className="absolute right-1.5 top-8 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-amber-300/80 via-yellow-500/60 to-amber-800/80" />
+                <div className="flex-1 flex items-center justify-center w-full pt-2">
+                  <div className="relative w-[62px] h-[62px] rounded-full border-2 border-cyan-300/70 bg-gradient-to-br from-[#1b3648] to-[#071018] shadow-[0_0_16px_rgba(34,211,238,0.45)] flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-pink-300 via-pink-500 to-rose-700 border border-white/80 flex items-center justify-center text-[8px] font-mono font-black text-white absolute top-1.5 left-2 shadow">
+                      14
+                    </div>
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-200 via-emerald-500 to-green-700 border border-white/90 flex items-center justify-center text-[8px] font-mono font-black text-slate-950 absolute bottom-2 right-2 shadow">
+                      29
+                    </div>
+                    <div className="w-5.5 h-5.5 rounded-full bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-700 border border-white/85 flex items-center justify-center text-[7.5px] font-mono font-black text-slate-950 absolute bottom-2 left-2 shadow">
+                      07
+                    </div>
+                    <div className="w-5.5 h-5.5 rounded-full bg-gradient-to-br from-cyan-200 via-cyan-400 to-teal-700 border border-white/85 flex items-center justify-center text-[7.5px] font-mono font-black text-slate-950 absolute top-2 right-2 shadow">
+                      34
+                    </div>
+                  </div>
+                </div>
+                <div className="w-full pb-1">
+                  <span className="block text-[14px] font-black tracking-tight text-white drop-shadow leading-none">
+                    NEON KENO
+                  </span>
+                  <span className="block text-[9.5px] font-bold text-cyan-200/90 mt-1">
+                    Up to 150× Draw
+                  </span>
+                </div>
+              </div>
+            ) : game.isSpaceDiceCard ? (
+              <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-amber-300/45 shadow-lg bg-gradient-to-b from-[#201650] via-[#110e30] to-[#060718] p-2.5 flex flex-col justify-between items-center text-center relative">
+                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-amber-300 border border-amber-400/45 tracking-wider">
+                  LIVE
+                </span>
+                {/* Decorative glowing V-beam behind mini 3D dice */}
+                <svg viewBox="0 0 60 60" className="absolute inset-x-3 top-6 h-[56px] pointer-events-none opacity-80">
+                  <polyline points="12,16 30,46 48,16" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  <polyline points="12,16 30,46 48,16" fill="none" stroke="#22d3ee" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <div className="flex-1 flex items-center justify-center w-full pt-2 relative z-10">
+                  <div className="relative w-[62px] h-[56px]">
+                    <div className="w-[26px] h-[26px] rounded-[6px] bg-gradient-to-br from-white to-[#e6decb] border-[1.5px] border-amber-400 shadow-lg flex items-center justify-center text-[11px] absolute top-0 left-0 -rotate-12">
+                      🧑‍🚀
+                    </div>
+                    <div className="w-[26px] h-[26px] rounded-[6px] bg-gradient-to-br from-white to-[#e6decb] border-[1.5px] border-amber-400 shadow-lg flex items-center justify-center text-[11px] absolute top-0 right-0 rotate-12">
+                      👽
+                    </div>
+                    <div className="w-[28px] h-[28px] rounded-[7px] bg-gradient-to-br from-cyan-400 to-indigo-800 border-[1.5px] border-amber-300 shadow-[0_0_12px_rgba(34,211,238,0.65)] flex items-center justify-center text-[7px] font-mono font-black text-amber-200 absolute bottom-0 left-1/2 -translate-x-1/2">
+                      WILD
+                    </div>
+                  </div>
+                </div>
+                <div className="w-full pb-1 relative z-10">
+                  <span className="block text-[13.5px] font-black tracking-tight text-white drop-shadow leading-none">
+                    SPACE DICE
+                  </span>
+                  <span className="block text-[9.5px] font-bold text-amber-200/90 mt-1">
+                    3D Roll · 25×
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg relative">
+                {game.id === 'aviator' && (
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-rose-300 border border-rose-400/40 tracking-wider">
+                    LIVE
+                  </span>
+                )}
+                {game.id === 'chicken' && (
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-amber-300 border border-amber-400/45 tracking-wider">
+                    LIVE
+                  </span>
+                )}
+                {game.id === 'wheel' && (
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-emerald-300 border border-emerald-400/45 tracking-wider">
+                    LIVE
+                  </span>
+                )}
+                <img
+                  src={game.img}
+                  alt={game.title}
+                  decoding="async"
+                  className="w-full h-auto block object-cover"
+                />
+              </div>
+            )}
             <div className="flex items-center gap-1.5 px-0.5">
               <span className="w-2 h-2 rounded-full bg-[#1ad96a] shrink-0" />
               <LivePlayingCount base={game.playing} seed={idx + 1} />
@@ -710,31 +876,37 @@ const OriginalsSection: React.FC<{
             {EXTRA_ORIGINALS.map((game, idx) => (
               <div
                 key={game.id}
-                onClick={onOpenColorGame}
+                onClick={
+                  game.id === 'mines'
+                    ? (onOpenMines || onOpenColorGame)
+                    : game.id === 'plinko'
+                      ? (onOpenPlinko || onOpenColorGame)
+                      : game.id === 'teenpatti'
+                        ? (onOpenTeenPatti || onOpenColorGame)
+                        : onOpenColorGame
+                }
                 className="cursor-pointer active:scale-95 transition-transform space-y-1.5"
               >
+                {'img' in game && game.img ? (
+                  <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-white/10 shadow-lg relative">
+                    <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-cyan-300 border border-cyan-400/45 tracking-wider">
+                      LIVE
+                    </span>
+                    <img
+                      src={game.img}
+                      alt={game.title}
+                      decoding="async"
+                      className="w-full h-full object-cover block"
+                    />
+                  </div>
+                ) : (
                 <div
                   className={`aspect-[209/280] rounded-2xl overflow-hidden border border-white/10 shadow-lg bg-gradient-to-b ${game.gradient} p-2.5 flex flex-col justify-between items-center text-center relative`}
                 >
-                  {game.id === 'color' && (
-                    <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/45 text-[9px] font-black text-emerald-300 border border-emerald-400/30">
-                      LIVE
-                    </span>
-                  )}
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-amber-300 border border-amber-400/45 tracking-wider">
+                    LIVE
+                  </span>
                   <div className="flex-1 flex items-center justify-center w-full pt-2">
-                    {game.id === 'color' && (
-                      <div className="relative flex items-center justify-center">
-                        <div className="w-9 h-9 rounded-full bg-emerald-400 border-2 border-white/80 shadow-lg -mr-2.5 flex items-center justify-center font-black text-xs text-emerald-950">
-                          5
-                        </div>
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-purple-600 border-2 border-white shadow-xl z-10 flex items-center justify-center font-black text-sm text-white">
-                          0
-                        </div>
-                        <div className="w-9 h-9 rounded-full bg-rose-500 border-2 border-white/80 shadow-lg -ml-2.5 flex items-center justify-center font-black text-xs text-white">
-                          8
-                        </div>
-                      </div>
-                    )}
                     {game.id === 'plinko' && (
                       <div className="space-y-1.5">
                         <div className="flex justify-center">
@@ -751,19 +923,16 @@ const OriginalsSection: React.FC<{
                         </div>
                       </div>
                     )}
-                    {game.id === 'keno' && (
-                      <div className="grid grid-cols-2 gap-1.5">
-                        <div className="w-6 h-6 rounded-lg bg-white/20 border border-white/40 flex items-center justify-center text-xs font-black">
-                          7
+                    {game.id === 'teenpatti' && (
+                      <div className="relative flex items-center justify-center">
+                        <div className="w-7 h-10 rounded-md bg-white border border-amber-300 shadow -rotate-12 -mr-3 flex items-center justify-center text-xs font-black text-rose-600">
+                          A♥
                         </div>
-                        <div className="w-6 h-6 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center text-xs font-black">
-                          19
+                        <div className="w-8 h-11 rounded-md bg-white border-2 border-amber-400 shadow-lg z-10 flex items-center justify-center text-xs font-black text-slate-900">
+                          A♠
                         </div>
-                        <div className="w-6 h-6 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center text-xs font-black">
-                          24
-                        </div>
-                        <div className="w-6 h-6 rounded-lg bg-white/20 border border-white/40 flex items-center justify-center text-xs font-black">
-                          42
+                        <div className="w-7 h-10 rounded-md bg-white border border-amber-300 shadow rotate-12 -ml-3 flex items-center justify-center text-xs font-black text-rose-600">
+                          A♦
                         </div>
                       </div>
                     )}
@@ -777,6 +946,7 @@ const OriginalsSection: React.FC<{
                     </span>
                   </div>
                 </div>
+                )}
                 <div className="flex items-center gap-1.5 px-0.5">
                   <span className="w-2 h-2 rounded-full bg-[#1ad96a] shrink-0" />
                   <LivePlayingCount base={game.playing} seed={idx + 7} />
@@ -806,7 +976,30 @@ const OriginalsSection: React.FC<{
 const HotPicksSection: React.FC<{
   sectionRef: React.RefObject<HTMLElement | null>;
   onOpenColorGame: () => void;
-}> = React.memo(({ sectionRef, onOpenColorGame }) => {
+  onOpenAviator: () => void;
+  onOpenChickenRoad: () => void;
+  onOpenChickenRoad2?: () => void;
+  onOpenLudo?: () => void;
+  onOpenDragonTiger?: () => void;
+  onOpenAndarBahar?: () => void;
+  onOpenTeenPatti?: () => void;
+  onOpenSevenUp?: () => void;
+  onOpenMines?: () => void;
+  onOpenJhandi?: () => void;
+}> = React.memo(({
+  sectionRef,
+  onOpenColorGame,
+  onOpenAviator,
+  onOpenChickenRoad,
+  onOpenChickenRoad2,
+  onOpenLudo,
+  onOpenDragonTiger,
+  onOpenAndarBahar,
+  onOpenTeenPatti,
+  onOpenSevenUp,
+  onOpenMines,
+  onOpenJhandi,
+}) => {
   const [expandHotPicks, setExpandHotPicks] = useState(false);
 
   return (
@@ -821,17 +1014,92 @@ const HotPicksSection: React.FC<{
         {INITIAL_HOT_PICKS.map((game, idx) => (
           <div
             key={game.id}
-            onClick={onOpenColorGame}
+            onClick={
+              game.id === 'hot_aviator'
+                ? onOpenAviator
+                : game.id === 'hot_chicken2'
+                  ? (onOpenChickenRoad2 || onOpenChickenRoad)
+                  : game.id === 'hot_ludo'
+                    ? (onOpenLudo || onOpenColorGame)
+                    : game.id === 'hot_dragon'
+                      ? (onOpenDragonTiger || onOpenColorGame)
+                      : game.id === 'hot_andarbahar'
+                        ? (onOpenAndarBahar || onOpenColorGame)
+                        : game.id === 'hot_7up7down'
+                          ? (onOpenSevenUp || onOpenColorGame)
+                          : onOpenColorGame
+            }
             className="cursor-pointer active:scale-95 transition-transform space-y-1.5"
           >
-            <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
-              <img
-                src={game.img}
-                alt={game.title}
-                decoding="async"
-                className="w-full h-auto block object-cover"
-              />
-            </div>
+            {game.isAndarBaharCard ? (
+              <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-emerald-300/45 shadow-lg bg-gradient-to-b from-[#0f5146] via-[#09322c] to-[#041816] p-2.5 flex flex-col justify-between items-center text-center relative">
+                <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-emerald-300 border border-emerald-400/45 tracking-wider">
+                  LIVE
+                </span>
+                <div className="flex-1 flex items-center justify-center w-full pt-2">
+                  <div className="relative flex items-center justify-center">
+                    <div className="w-8 h-11 rounded-md bg-gradient-to-b from-white to-slate-100 border border-sky-400 shadow-lg -rotate-12 -mr-2 flex flex-col items-center justify-center font-black text-[10px] text-slate-900">
+                      <span>K♠</span>
+                    </div>
+                    <div className="w-9 h-12 rounded-md bg-gradient-to-b from-amber-100 to-amber-300 border-2 border-amber-500 shadow-xl z-10 flex flex-col items-center justify-center font-black text-[11px] text-rose-700">
+                      <span>7♥</span>
+                    </div>
+                    <div className="w-8 h-11 rounded-md bg-gradient-to-b from-white to-slate-100 border border-rose-400 shadow-lg rotate-12 -ml-2 flex flex-col items-center justify-center font-black text-[10px] text-rose-600">
+                      <span>7♦</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="w-full pb-1">
+                  <span className="block text-[12.5px] font-black tracking-tight text-white drop-shadow leading-none">
+                    ANDAR BAHAR
+                  </span>
+                  <span className="block text-[9.5px] font-bold text-amber-200 mt-1">
+                    Live Deal · 2×
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-white/10 shadow-lg relative">
+                {game.id === 'hot_aviator' && (
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-rose-300 border border-rose-400/40 tracking-wider">
+                    LIVE
+                  </span>
+                )}
+                {game.id === 'hot_chicken2' && (
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-amber-300 border border-amber-400/45 tracking-wider">
+                    LIVE
+                  </span>
+                )}
+                {game.id === 'hot_ludo' && (
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/60 text-[8.5px] font-black text-sky-300 border border-sky-400/45 tracking-wider">
+                    NEW
+                  </span>
+                )}
+                {game.id === 'hot_dragon' && (
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/60 text-[8.5px] font-black text-amber-300 border border-amber-400/45 tracking-wider">
+                    LIVE
+                  </span>
+                )}
+                {game.id === 'hot_7up7down' && (
+                  <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/60 text-[8.5px] font-black text-emerald-300 border border-emerald-400/45 tracking-wider">
+                    LIVE
+                  </span>
+                )}
+                <img
+                  src={game.img}
+                  alt={game.title}
+                  decoding="async"
+                  className="w-full h-full block object-cover"
+                />
+                {game.id === 'hot_dragon' && (
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent pt-6 pb-2 px-1.5 text-center">
+                    <span className="block text-[11.5px] font-black tracking-tight text-amber-200 leading-none">
+                      DRAGON TIGER
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
             <div className="flex items-center gap-1.5 px-0.5">
               <span className="w-2 h-2 rounded-full bg-[#1ad96a] shrink-0" />
               <LivePlayingCount base={game.playing} seed={idx + 12} />
@@ -852,17 +1120,57 @@ const HotPicksSection: React.FC<{
             {EXTRA_HOT_PICKS.map((game, idx) => (
               <div
                 key={game.id}
-                onClick={onOpenColorGame}
+                onClick={
+                  game.id === 'hot_teenpatti'
+                    ? (onOpenTeenPatti || onOpenColorGame)
+                    : game.id === 'hot_mines'
+                      ? (onOpenMines || onOpenColorGame)
+                      : game.id === 'hot_jhandi'
+                        ? (onOpenJhandi || onOpenColorGame)
+                        : onOpenColorGame
+                }
                 className="cursor-pointer active:scale-95 transition-transform space-y-1.5"
               >
-                <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-white/10 shadow-lg relative">
-                  <img
-                    src={game.img}
-                    alt={game.title}
-                    decoding="async"
-                    className="w-full h-full object-cover block"
-                  />
-                </div>
+                {game.isTeenPattiCard ? (
+                  <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-amber-300/45 shadow-lg bg-gradient-to-b from-[#6d28d9] via-[#4c1d95] to-[#1e1b4b] p-2.5 flex flex-col justify-between items-center text-center relative">
+                    <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-amber-300 border border-amber-400/45 tracking-wider">
+                      NEW
+                    </span>
+                    <div className="flex-1 flex items-center justify-center w-full pt-2">
+                      <div className="relative flex items-center justify-center">
+                        <div className="w-7 h-10 rounded-md bg-white border border-amber-300 shadow -rotate-12 -mr-3 flex items-center justify-center text-xs font-black text-rose-600">
+                          A♥
+                        </div>
+                        <div className="w-8 h-11 rounded-md bg-white border-2 border-amber-400 shadow-lg z-10 flex items-center justify-center text-xs font-black text-slate-900">
+                          A♠
+                        </div>
+                        <div className="w-7 h-10 rounded-md bg-white border border-amber-300 shadow rotate-12 -ml-3 flex items-center justify-center text-xs font-black text-rose-600">
+                          A♦
+                        </div>
+                      </div>
+                    </div>
+                    <div className="w-full pb-1">
+                      <span className="block text-[13px] font-black tracking-tight text-white leading-none">
+                        TEEN PATTI
+                      </span>
+                      <span className="block text-[9.5px] font-bold text-amber-200 mt-1">
+                        3-Card · 5×
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="aspect-[209/280] rounded-2xl overflow-hidden border border-white/10 shadow-lg relative">
+                    <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[8.5px] font-black text-emerald-300 border border-emerald-400/45 tracking-wider">
+                      LIVE
+                    </span>
+                    <img
+                      src={game.img}
+                      alt={game.title}
+                      decoding="async"
+                      className="w-full h-full object-cover block"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center gap-1.5 px-0.5">
                   <span className="w-2 h-2 rounded-full bg-[#1ad96a] shrink-0" />
                   <LivePlayingCount base={game.playing} seed={idx + 20} />
@@ -1291,25 +1599,54 @@ const FooterSection: React.FC<{ onOpenNotice: () => void }> = React.memo(({ onOp
 export const DremHome: React.FC<DremHomeProps> = ({
   userBalance,
   currentRoundBets,
+  initialSubView = null,
   onOpenColorGame,
+  onOpenAviator,
+  onOpenChickenRoad,
+  onOpenChickenRoad2,
+  onOpenKeno,
+  onOpenSpaceDice,
+  onOpenWheel,
+  onOpenLudo,
+  onOpenDragonTiger,
+  onOpenAndarBahar,
+  onOpenTeenPatti,
+  onOpenSevenUp,
+  onOpenMines,
+  onOpenJhandi,
+  onOpenPlinko,
+  onOpenCricket,
+  onOpenHierarchy,
   onOpenWallet,
   onOpenAdmin,
   onOpenJiliApi,
   onOpenBottomTab,
 }) => {
   const [activeCategory, setActiveCategory] = useState<TopCategory>('Explore');
-  const [isVipView, setIsVipView] = useState(false);
+  const [subView, setSubView] = useState<'VIP' | 'EARN' | null>(initialSubView);
+  const [earnSubTab, setEarnSubTab] = useState<EarnMainTab>('DASHBOARD');
   const [selectedMatch, setSelectedMatch] = useState<(typeof FANTASY_MATCHES)[number] | null>(null);
   const [showAllBetsModal, setShowAllBetsModal] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showNotifModal, setShowNotifModal] = useState(false);
+
+  useEffect(() => {
+    setSubView(initialSubView);
+    if (initialSubView) {
+      setActiveCategory('Explore');
+      if (initialSubView === 'EARN') setEarnSubTab('DASHBOARD');
+    }
+  }, [initialSubView]);
+
+  const isVipView = subView === 'VIP';
+  const isEarnView = subView === 'EARN';
 
   const originalsRef = useRef<HTMLElement>(null);
   const hotPicksRef = useRef<HTMLElement>(null);
   const fantasyRef = useRef<HTMLElement>(null);
 
   const handleCategoryClick = useCallback((cat: TopCategory) => {
-    setIsVipView(false);
+    setSubView(null);
     setActiveCategory(cat);
     if (cat === 'Explore' || cat === 'Fantasy') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1329,14 +1666,21 @@ export const DremHome: React.FC<DremHomeProps> = ({
   }, []);
 
   const openFantasyPage = useCallback(() => {
-    setIsVipView(false);
+    setSubView(null);
     setActiveCategory('Fantasy');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const openVipPage = useCallback(() => {
     setActiveCategory('Explore');
-    setIsVipView(true);
+    setSubView('VIP');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const openEarnPage = useCallback(() => {
+    setActiveCategory('Explore');
+    setSubView('EARN');
+    setEarnSubTab('DASHBOARD');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -1350,9 +1694,11 @@ export const DremHome: React.FC<DremHomeProps> = ({
       className={`w-full max-w-[430px] mx-auto min-h-screen relative select-none font-sans shadow-2xl ${
         isFantasyView
           ? 'bg-[#f3f4f6] text-[#111827]'
-          : isVipView
-            ? 'bg-[#101018] text-slate-100 pb-[72px]'
-            : 'bg-[#111217] text-slate-100 pb-[72px]'
+          : isEarnView
+            ? 'bg-[#0c0e14] text-slate-100 pb-[72px]'
+            : isVipView
+              ? 'bg-[#101018] text-slate-100 pb-[72px]'
+              : 'bg-[#111217] text-slate-100 pb-[72px]'
       }`}
     >
       {/* 1. STICKY HEADER + CATEGORY STRIP (GPU promoted layer for zero-jank scrolling) */}
@@ -1428,6 +1774,50 @@ export const DremHome: React.FC<DremHomeProps> = ({
               <Sparkles className="w-4 h-4" />
               <span>Play Color Prediction (Win Go)</span>
             </button>
+            <button
+              onClick={() => {
+                setShowProfileMenu(false);
+                onOpenAviator();
+              }}
+              className="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 text-left text-xs font-semibold text-rose-300 flex items-center gap-2.5"
+            >
+              <Flame className="w-4 h-4" />
+              <span>Play Aviator Crash (Live)</span>
+            </button>
+            <button
+              onClick={() => {
+                setShowProfileMenu(false);
+                onOpenChickenRoad();
+              }}
+              className="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 text-left text-xs font-semibold text-amber-300 flex items-center gap-2.5"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Play Chicken Road (Live)</span>
+            </button>
+            {onOpenCricket && (
+              <button
+                onClick={() => {
+                  setShowProfileMenu(false);
+                  onOpenCricket();
+                }}
+                className="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 text-left text-xs font-semibold text-cyan-300 flex items-center gap-2.5"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Cricket Odds Exchange (Live)</span>
+              </button>
+            )}
+            {onOpenHierarchy && (
+              <button
+                onClick={() => {
+                  setShowProfileMenu(false);
+                  onOpenHierarchy();
+                }}
+                className="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 text-left text-xs font-semibold text-emerald-300 flex items-center gap-2.5"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Super / Master / Agent IDs</span>
+              </button>
+            )}
             <button
               onClick={() => {
                 setShowProfileMenu(false);
@@ -1538,6 +1928,38 @@ export const DremHome: React.FC<DremHomeProps> = ({
             </span>
           </button>
         </nav>
+
+        {/* Sticky Earn Sub-Navigation Bar (Dashboard | Referral | Commission) */}
+        {isEarnView && !isFantasyView && (
+          <div className="bg-[#141821] border-b border-white/[0.06] grid grid-cols-3 text-center">
+            {(
+              [
+                { id: 'DASHBOARD', label: 'Dashboard' },
+                { id: 'REFERRAL', label: 'Referral' },
+                { id: 'COMMISSION', label: 'Commission' },
+              ] as Array<{ id: EarnMainTab; label: string }>
+            ).map((tab) => {
+              const isActive = earnSubTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    setEarnSubTab(tab.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`relative py-2.5 text-[13.5px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                    isActive ? 'text-white' : 'text-[#8c96a5] hover:text-slate-200'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {isActive && (
+                    <span className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#2563eb] via-[#60a5fa] to-[#2563eb] shadow-[0_-2px_10px_rgba(96,165,250,0.75)]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {isFantasyView ? (
@@ -1550,6 +1972,8 @@ export const DremHome: React.FC<DremHomeProps> = ({
         <>
           {isVipView ? (
             <VipPage onOpenColorGame={onOpenColorGame} onOpenWallet={onOpenWallet} />
+          ) : isEarnView ? (
+            <EarnPage activeTab={earnSubTab} />
           ) : (
             <>
               {/* 3. CONTINUOUS GPU HERO CAROUSEL */}
@@ -1563,10 +1987,70 @@ export const DremHome: React.FC<DremHomeProps> = ({
               <LiveWinsMarquee onOpenColorGame={onOpenColorGame} onOpenAllBets={openAllBets} />
 
               {/* 5. ORIGINALS - 99%RTP (9) */}
-              <OriginalsSection sectionRef={originalsRef} onOpenColorGame={onOpenColorGame} />
+              <OriginalsSection
+                sectionRef={originalsRef}
+                onOpenColorGame={onOpenColorGame}
+                onOpenAviator={onOpenAviator}
+                onOpenChickenRoad={onOpenChickenRoad}
+                onOpenKeno={onOpenKeno}
+                onOpenSpaceDice={onOpenSpaceDice}
+                onOpenWheel={onOpenWheel}
+                onOpenMines={onOpenMines}
+                onOpenPlinko={onOpenPlinko}
+                onOpenTeenPatti={onOpenTeenPatti}
+              />
 
               {/* 6. HOT PICKS (52) */}
-              <HotPicksSection sectionRef={hotPicksRef} onOpenColorGame={onOpenColorGame} />
+              <HotPicksSection
+                sectionRef={hotPicksRef}
+                onOpenColorGame={onOpenColorGame}
+                onOpenAviator={onOpenAviator}
+                onOpenChickenRoad={onOpenChickenRoad}
+                onOpenChickenRoad2={onOpenChickenRoad2}
+                onOpenLudo={onOpenLudo}
+                onOpenDragonTiger={onOpenDragonTiger}
+                onOpenAndarBahar={onOpenAndarBahar}
+                onOpenTeenPatti={onOpenTeenPatti}
+                onOpenSevenUp={onOpenSevenUp}
+                onOpenMines={onOpenMines}
+                onOpenJhandi={onOpenJhandi}
+              />
+
+              {/* 6B. LIVE CRICKET ODDS EXCHANGE & ID HIERARCHY BANNER */}
+              {onOpenCricket && (
+                <section className="px-3.5 pt-5">
+                  <div className="rounded-2xl bg-gradient-to-r from-[#0e234e] via-[#0c1a3a] to-[#083333] border border-cyan-500/35 p-3.5 shadow-xl space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[9.5px] font-black uppercase tracking-wider">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          Live Exchange
+                        </span>
+                        <h3 className="text-[15px] font-black text-white mt-1 leading-tight">
+                          Cricket Odds &amp; ID Panel
+                        </h3>
+                        <p className="text-[10.5px] text-slate-300 mt-0.5">
+                          Back / Lay • Fancy • Super / Master / Agent Hierarchy
+                        </p>
+                      </div>
+                      <button
+                        onClick={onOpenCricket}
+                        className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 text-xs font-black shrink-0 active:scale-95 transition cursor-pointer"
+                      >
+                        Play Odds
+                      </button>
+                    </div>
+                    {onOpenHierarchy && (
+                      <button
+                        onClick={onOpenHierarchy}
+                        className="w-full py-1.5 rounded-xl bg-white/[0.06] border border-white/10 text-amber-300 text-[11px] font-bold active:scale-95 transition cursor-pointer"
+                      >
+                        Open Admin → Super → Master → Agent Ledger
+                      </button>
+                    )}
+                  </div>
+                </section>
+              )}
 
               {/* 7. FANTASY SECTION */}
               <FantasySection
@@ -1615,54 +2099,18 @@ export const DremHome: React.FC<DremHomeProps> = ({
           )}
 
           {/* 11. FIXED BOTTOM NAVIGATION BAR (GPU promoted layer) */}
-          <nav className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto rounded-t-[18px] bg-[#1e232e]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-4 py-2 px-1.5 z-40 shadow-[0_-10px_28px_rgba(0,0,0,0.72)] gpu-layer">
-            <button
-              onClick={openVipPage}
-              className={`relative flex flex-col items-center gap-1 py-0.5 rounded-xl active:scale-95 transition-all group ${
-                isVipView ? 'text-[#fef08a]' : 'text-[#8c96a5] hover:text-white'
-              }`}
-            >
-              {isVipView && (
-                <>
-                  <span className="pointer-events-none absolute -top-[9px] left-1/2 -translate-x-1/2 w-8 h-[3.5px] rounded-full bg-gradient-to-r from-[#fde047] via-[#ffd84d] to-[#f59e0b] shadow-[0_0_14px_4px_rgba(250,204,21,0.78)]" />
-                  <span className="pointer-events-none absolute -top-2 inset-x-1 bottom-0 rounded-b-xl bg-[radial-gradient(ellipse_at_top,rgba(250,204,21,0.3),transparent_68%)]" />
-                </>
-              )}
-              <NavVipDiamond3D
-                active={isVipView}
-                className={`relative z-10 w-[26px] h-[26px] group-hover:brightness-110 transition-all ${
-                  isVipView
-                    ? 'drop-shadow-[0_0_10px_rgba(250,204,21,0.7)]'
-                    : 'drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]'
-                }`}
-              />
-              <span className="relative z-10 text-[11px] leading-tight font-semibold">VIP</span>
-            </button>
-
-            <button
-              onClick={() => onOpenBottomTab('EARN')}
-              className="flex flex-col items-center gap-1 py-0.5 rounded-xl text-[#8c96a5] hover:text-white active:scale-95 transition-all group"
-            >
-              <NavEarnRupee3D className="w-[26px] h-[26px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)] group-hover:brightness-110 transition-all" />
-              <span className="text-[11px] leading-tight font-semibold">Earn</span>
-            </button>
-
-            <button
-              onClick={() => onOpenBottomTab('RACE')}
-              className="flex flex-col items-center gap-1 py-0.5 rounded-xl text-[#8c96a5] hover:text-white active:scale-95 transition-all group"
-            >
-              <NavRaceTrophy3D className="w-[26px] h-[26px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)] group-hover:brightness-110 transition-all" />
-              <span className="text-[11px] leading-tight font-semibold">₹30L Race</span>
-            </button>
-
-            <button
-              onClick={() => onOpenBottomTab('PROMOS')}
-              className="flex flex-col items-center gap-1 py-0.5 rounded-xl text-[#8c96a5] hover:text-white active:scale-95 transition-all group"
-            >
-              <NavPromosGift3D className="w-[26px] h-[26px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)] group-hover:brightness-110 transition-all" />
-              <span className="text-[11px] leading-tight font-semibold">Promos</span>
-            </button>
-          </nav>
+          <DremBottomNav
+            activeTab={isVipView ? 'VIP' : isEarnView ? 'EARN' : null}
+            onSelect={(tab) => {
+              if (tab === 'VIP') {
+                openVipPage();
+              } else if (tab === 'EARN') {
+                openEarnPage();
+              } else {
+                onOpenBottomTab(tab);
+              }
+            }}
+          />
         </>
       )}
 

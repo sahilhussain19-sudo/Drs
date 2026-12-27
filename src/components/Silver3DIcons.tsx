@@ -442,162 +442,192 @@ export const NavVipDiamond3D: React.FC<{ active?: boolean; className?: string }>
   }
 );
 
-export const NavEarnRupee3D: React.FC<{ className?: string }> = React.memo(
-  ({ className = 'w-[22px] h-[22px]' }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="none">
-      <defs>
-        <linearGradient id="earnBackBill" x1="3" y1="4" x2="19" y2="15" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8791a2" />
-          <stop offset="100%" stopColor="#434c5a" />
-        </linearGradient>
-        <linearGradient id="earnFrontBill" x1="4" y1="7" x2="21" y2="19" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#c0cad8" />
-          <stop offset="52%" stopColor="#7b8697" />
-          <stop offset="100%" stopColor="#464f5e" />
-        </linearGradient>
-      </defs>
+export const NavEarnRupee3D: React.FC<{ active?: boolean; className?: string }> = React.memo(
+  ({ active = false, className = 'w-[22px] h-[22px]' }) => {
+    const idPrefix = active ? 'earnGold' : 'earnSil';
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none">
+        <defs>
+          <linearGradient id={`${idPrefix}BackBill`} x1="3" y1="4" x2="19" y2="15" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={active ? '#fde047' : '#8791a2'} />
+            <stop offset="100%" stopColor={active ? '#b45309' : '#434c5a'} />
+          </linearGradient>
+          <linearGradient id={`${idPrefix}FrontBill`} x1="4" y1="7" x2="21" y2="19" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={active ? '#fef08a' : '#c0cad8'} />
+            <stop offset="52%" stopColor={active ? '#facc15' : '#7b8697'} />
+            <stop offset="100%" stopColor={active ? '#ca8a04' : '#464f5e'} />
+          </linearGradient>
+        </defs>
 
-      {/* Stacked top bill behind */}
-      <rect
-        x="4"
-        y="5.2"
-        width="14.5"
-        height="9.2"
-        rx="1.8"
-        transform="rotate(-7 11.2 9.8)"
-        fill="url(#earnBackBill)"
-      />
+        {/* Stacked top bill behind */}
+        <rect
+          x="4"
+          y="5.2"
+          width="14.5"
+          height="9.2"
+          rx="1.8"
+          transform="rotate(-7 11.2 9.8)"
+          fill={`url(#${idPrefix}BackBill)`}
+        />
 
-      {/* Front sculpted metallic note */}
-      <rect
-        x="4"
-        y="8.4"
-        width="16.4"
-        height="10.8"
-        rx="2.1"
-        fill="url(#earnFrontBill)"
-        stroke="white"
-        strokeOpacity="0.22"
-        strokeWidth="0.65"
-      />
+        {/* Front sculpted metallic note */}
+        <rect
+          x="4"
+          y="8.4"
+          width="16.4"
+          height="10.8"
+          rx="2.1"
+          fill={`url(#${idPrefix}FrontBill)`}
+          stroke={active ? '#fef9c3' : 'white'}
+          strokeOpacity={active ? 0.65 : 0.22}
+          strokeWidth={active ? 0.85 : 0.65}
+        />
 
-      {/* Recessed inner border */}
-      <rect
-        x="5.8"
-        y="10.1"
-        width="12.8"
-        height="7.4"
-        rx="1.2"
-        stroke="#2b313d"
-        strokeOpacity="0.4"
-        strokeWidth="0.85"
-      />
+        {/* Recessed inner border */}
+        <rect
+          x="5.8"
+          y="10.1"
+          width="12.8"
+          height="7.4"
+          rx="1.2"
+          stroke={active ? '#92400e' : '#2b313d'}
+          strokeOpacity={active ? 0.45 : 0.4}
+          strokeWidth="0.85"
+        />
 
-      {/* Crisp embossed ₹ symbol */}
-      <path
-        d="M9.8 11.4h4.4M9.8 13.1h4.4M11.6 11.4c1.35 0 1.45 2.6-.1 2.75l2.25 2.45"
-        stroke="#242a34"
-        strokeWidth="1.45"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
+        {/* Crisp embossed ₹ symbol */}
+        <path
+          d="M9.8 11.4h4.4M9.8 13.1h4.4M11.6 11.4c1.35 0 1.45 2.6-.1 2.75l2.25 2.45"
+          stroke={active ? '#1a1204' : '#242a34'}
+          strokeWidth={active ? 1.65 : 1.45}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
 );
 
-export const NavRaceTrophy3D: React.FC<{ className?: string }> = React.memo(
-  ({ className = 'w-[22px] h-[22px]' }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="none">
-      <defs>
-        <linearGradient id="trophyMetal" x1="5" y1="3" x2="19" y2="21" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#c4cedc" />
-          <stop offset="48%" stopColor="#7c8798" />
-          <stop offset="100%" stopColor="#3d4554" />
-        </linearGradient>
-      </defs>
+export const NavRaceTrophy3D: React.FC<{ active?: boolean; className?: string }> = React.memo(
+  ({ active = false, className = 'w-[22px] h-[22px]' }) => {
+    const idPrefix = active ? 'trophyGold' : 'trophySil';
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none">
+        <defs>
+          <linearGradient id={`${idPrefix}Metal`} x1="5" y1="3" x2="19" y2="21" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={active ? '#fef08a' : '#c4cedc'} />
+            <stop offset="48%" stopColor={active ? '#facc15' : '#7c8798'} />
+            <stop offset="100%" stopColor={active ? '#b45309' : '#3d4554'} />
+          </linearGradient>
+        </defs>
 
-      {/* Curved metallic handles */}
-      <path
-        d="M7 6H4.6c-.9 0-1.6.7-1.6 1.6v1.2c0 1.9 1.55 3.45 3.45 3.45H7.5M17 6h2.4c.9 0 1.6.7 1.6 1.6v1.2c0 1.9-1.55 3.45-3.45 3.45H16.5"
-        stroke="url(#trophyMetal)"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
+        {/* Curved metallic handles */}
+        <path
+          d="M7 6H4.6c-.9 0-1.6.7-1.6 1.6v1.2c0 1.9 1.55 3.45 3.45 3.45H7.5M17 6h2.4c.9 0 1.6.7 1.6 1.6v1.2c0 1.9-1.55 3.45-3.45 3.45H16.5"
+          stroke={`url(#${idPrefix}Metal)`}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
 
-      {/* Sculpted cup bowl */}
-      <path
-        d="M6.6 4.2h10.8v5.5c0 3.05-2.4 5.45-5.4 5.45s-5.4-2.4-5.4-5.45V4.2z"
-        fill="url(#trophyMetal)"
-      />
+        {/* Sculpted cup bowl */}
+        <path
+          d="M6.6 4.2h10.8v5.5c0 3.05-2.4 5.45-5.4 5.45s-5.4-2.4-5.4-5.45V4.2z"
+          fill={`url(#${idPrefix}Metal)`}
+          stroke={active ? '#fef9c3' : 'none'}
+          strokeOpacity={active ? 0.55 : 0}
+          strokeWidth={active ? 0.75 : 0}
+        />
 
-      {/* Specular highlight stripe on left bowl */}
-      <path
-        d="M8.5 5.8v3.7c0 1.5.75 2.75 1.8 3.45"
-        stroke="white"
-        strokeOpacity="0.28"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-      />
+        {/* Specular highlight stripe on left bowl */}
+        <path
+          d="M8.5 5.8v3.7c0 1.5.75 2.75 1.8 3.45"
+          stroke="white"
+          strokeOpacity={active ? 0.45 : 0.28}
+          strokeWidth="1.15"
+          strokeLinecap="round"
+        />
 
-      {/* Center starburst emblem */}
-      <circle cx="12" cy="9.2" r="2.2" fill="#2c333f" fillOpacity="0.55" />
-      <circle cx="12" cy="9.2" r="1" fill="#cbd5e1" />
+        {/* Center starburst emblem */}
+        <circle cx="12" cy="9.2" r="2.2" fill={active ? '#92400e' : '#2c333f'} fillOpacity={active ? 0.45 : 0.55} />
+        <circle cx="12" cy="9.2" r="1" fill={active ? '#fef9c3' : '#cbd5e1'} />
 
-      {/* Neck & two-tier pedestal */}
-      <rect x="10.7" y="15" width="2.6" height="3.2" fill="url(#trophyMetal)" />
-      <rect x="7.5" y="18.1" width="9" height="2.2" rx="1" fill="url(#trophyMetal)" />
-    </svg>
-  )
+        {/* Neck & two-tier pedestal */}
+        <rect x="10.7" y="15" width="2.6" height="3.2" fill={`url(#${idPrefix}Metal)`} />
+        <rect x="7.5" y="18.1" width="9" height="2.2" rx="1" fill={`url(#${idPrefix}Metal)`} />
+      </svg>
+    );
+  }
 );
 
-export const NavPromosGift3D: React.FC<{ className?: string }> = React.memo(
-  ({ className = 'w-[22px] h-[22px]' }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="none">
-      <defs>
-        <linearGradient id="giftLidGrad" x1="3" y1="8" x2="21" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#c2ccd9" />
-          <stop offset="55%" stopColor="#818c9d" />
-          <stop offset="100%" stopColor="#4c5564" />
-        </linearGradient>
-        <linearGradient id="giftBoxGrad" x1="4" y1="12" x2="20" y2="21" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#949ead" />
-          <stop offset="55%" stopColor="#626c7c" />
-          <stop offset="100%" stopColor="#3a4250" />
-        </linearGradient>
-      </defs>
+export const NavPromosGift3D: React.FC<{ active?: boolean; className?: string }> = React.memo(
+  ({ active = false, className = 'w-[22px] h-[22px]' }) => {
+    const idPrefix = active ? 'giftGold' : 'giftSil';
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none">
+        <defs>
+          <linearGradient id={`${idPrefix}LidGrad`} x1="3" y1="8" x2="21" y2="12" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={active ? '#fef08a' : '#c2ccd9'} />
+            <stop offset="55%" stopColor={active ? '#facc15' : '#818c9d'} />
+            <stop offset="100%" stopColor={active ? '#ca8a04' : '#4c5564'} />
+          </linearGradient>
+          <linearGradient id={`${idPrefix}BoxGrad`} x1="4" y1="12" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={active ? '#fde047' : '#949ead'} />
+            <stop offset="55%" stopColor={active ? '#f59e0b' : '#626c7c'} />
+            <stop offset="100%" stopColor={active ? '#b45309' : '#3a4250'} />
+          </linearGradient>
+        </defs>
 
-      {/* Sculpted twin bow loops */}
-      <path
-        d="M12 8.2C9.4 8.2 7.3 6.95 7.3 5.4c0-1.15.95-2 2.15-2 1.4 0 2.35 1.45 2.55 4.8zM12 8.2c2.6 0 4.7-1.25 4.7-2.8 0-1.15-.95-2-2.15-2-1.4 0-2.35 1.45-2.55 4.8z"
-        stroke="url(#giftLidGrad)"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
+        {/* Sculpted twin bow loops */}
+        <path
+          d="M12 8.2C9.4 8.2 7.3 6.95 7.3 5.4c0-1.15.95-2 2.15-2 1.4 0 2.35 1.45 2.55 4.8zM12 8.2c2.6 0 4.7-1.25 4.7-2.8 0-1.15-.95-2-2.15-2-1.4 0-2.35 1.45-2.55 4.8z"
+          stroke={`url(#${idPrefix}LidGrad)`}
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
 
-      {/* Lower 3D gift box body */}
-      <path
-        d="M4.8 11.8h14.4v7.3c0 1.05-.85 1.9-1.9 1.9H6.7c-1.05 0-1.9-.85-1.9-1.9v-7.3z"
-        fill="url(#giftBoxGrad)"
-      />
+        {/* Lower 3D gift box body */}
+        <path
+          d="M4.8 11.8h14.4v7.3c0 1.05-.85 1.9-1.9 1.9H6.7c-1.05 0-1.9-.85-1.9-1.9v-7.3z"
+          fill={`url(#${idPrefix}BoxGrad)`}
+          stroke={active ? '#fef9c3' : 'none'}
+          strokeOpacity={active ? 0.55 : 0}
+          strokeWidth={active ? 0.7 : 0}
+        />
 
-      {/* Overhanging 3D top lid */}
-      <rect
-        x="3.5"
-        y="8.1"
-        width="17"
-        height="3.9"
-        rx="1.2"
-        fill="url(#giftLidGrad)"
-        stroke="white"
-        strokeOpacity="0.2"
-        strokeWidth="0.6"
-      />
+        {/* Overhanging 3D top lid */}
+        <rect
+          x="3.5"
+          y="8.1"
+          width="17"
+          height="3.9"
+          rx="1.2"
+          fill={`url(#${idPrefix}LidGrad)`}
+          stroke={active ? '#fef9c3' : 'white'}
+          strokeOpacity={active ? 0.6 : 0.2}
+          strokeWidth={active ? 0.75 : 0.6}
+        />
 
-      {/* Shadow line under lid */}
-      <line x1="4.8" y1="12.2" x2="19.2" y2="12.2" stroke="#222731" strokeOpacity="0.55" strokeWidth="1" />
+        {/* Shadow line under lid */}
+        <line
+          x1="4.8"
+          y1="12.2"
+          x2="19.2"
+          y2="12.2"
+          stroke={active ? '#92400e' : '#222731'}
+          strokeOpacity={active ? 0.45 : 0.55}
+          strokeWidth="1"
+        />
 
-      {/* Recessed vertical ribbon */}
-      <rect x="10.8" y="8.1" width="2.4" height="12.9" fill="#2d3440" fillOpacity="0.45" />
-    </svg>
-  )
+        {/* Recessed vertical ribbon */}
+        <rect
+          x="10.8"
+          y="8.1"
+          width="2.4"
+          height="12.9"
+          fill={active ? '#92400e' : '#2d3440'}
+          fillOpacity={active ? 0.38 : 0.45}
+        />
+      </svg>
+    );
+  }
 );
